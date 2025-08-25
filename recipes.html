@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipes</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/recipes_styles.css">
+    <link rel="stylesheet" href="css/h-f.css">
+</head>
+
+<body class="bg-gray-50">
+
+    <!-- Main Content -->
+    <main>
+        <!--Background Image -->
+        <div class="bg bg-cover bg-center h-64 flex items-center justify-center text-white"
+            style="background-image: url('img/recipes/recipes_background.jpeg');">
+            <div class="bg-black bg-opacity-50 p-8 rounded-lg text-center">
+                <h1 class="text-5xl font-bold">Recipes</h1>
+                <p class="mt-2 text-xl">Discover Malaysia Cuisines</p>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Filters Section -->
+            <div
+                class="mb-8 p-4 bg-white rounded-lg shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+                <!-- Left side filters -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 flex-grow">
+                    <!-- Cuisine -->
+                    <div>
+                        <label for="cuisine" class="block text-sm font-medium text-gray-700">Cuisine</label>
+                        <select id="cuisine" name="cuisine"
+                            class="mt-1 block w-full border-gray-300 focus:ring-yellow-500 focus:border-yellow-500 rounded-md">
+                            <option>All</option>
+                            <option>Malay</option>
+                            <option>Chinese</option>
+                            <option>Indian</option>
+                        </select>
+                    </div>
+                    <!-- Type -->
+                    <div>
+                        <label for="type" class="block text-sm font-medium text-gray-700">Type</label>
+                        <select id="type" name="type"
+                            class="mt-1 block w-full border-gray-300 focus:ring-yellow-500 focus:border-yellow-500 rounded-md">
+                            <option>All</option>
+                            <option>Food</option>
+                            <option>Dessert</option>
+                            <option>Snack</option>
+                            <option>Drink</option>
+                        </select>
+                    </div>
+                    <!-- Cooking Time -->
+                    <div>
+                        <label for="cooking_time" class="block text-sm font-medium text-gray-700">Cooking Time</label>
+                        <select id="cooking_time" name="cooking_time"
+                            class="mt-1 block w-full border-gray-300 focus:ring-yellow-500 focus:border-yellow-500 rounded-md">
+                            <option>Any</option>
+                            <option>Under 15 min</option>
+                            <option>15-30 min</option>
+                            <option>30-60 min</option>
+                            <option>Over 60 min</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Right side: Sort + Apply -->
+                <div class="flex items-end gap-3">
+                    <!-- Sort By -->
+                    <div>
+                        <label for="sort_by" class="block text-sm font-medium text-gray-700">Sort By</label>
+                        <select id="sort_by" name="sort_by"
+                            class="mt-1 block w-full border-gray-300 focus:ring-yellow-500 focus:border-yellow-500 rounded-md">
+                            <option value="popularity">Popularity</option>
+                            <option value="rating">Rating</option>
+                            <option value="level">Cooking Level</option>
+                        </select>
+                    </div>
+
+                    <!-- Button -->
+                    <button id="applyFilters" type="button"
+                        class="h-10 px-4 inline-flex items-center justify-center rounded-md custom-btn">
+                        Apply
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recipe Grid -->
+            <div id="recipe-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            </div>
+
+
+        </div>
+        </div>
+    </main>
+
+    <script src="js/hearder-footer.js"></script>
+    <script src="js/recipes_data.js"></script>
+    <script src="js/recipes_scripts.js"></script>
+    <script src="js/recipe_detail.js"></script>
+
+</body>
+
+</html>

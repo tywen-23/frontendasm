@@ -1,0 +1,61 @@
+body {
+   font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #edf69b 0%, #f9e9cd 100%);
+    min-height: 100vh;
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.recipe-card {
+    background: linear-gradient(135deg, #8dc9df 0%, #a1b0d9 50%, #99e8f5 100%);
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.recipe-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.recipe-card:hover::before {
+    left: 100%;
+}
+
+.recipe-card:hover {
+    transform: translateY(1.05);
+    box-shadow: 0 8px 20px rgba(99, 41, 237, 0.25);
+}
+
+.custom-btn {
+  background-color: #f4ad21; /* Tailwind blue-500 */
+  color: white;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.custom-btn:hover {
+  background-color: #2563eb; /* blue-600 */
+  transform: translateY(-1px);
+}
+
+.custom-btn:active {
+  background-color: #1d4ed8; /* blue-700 */
+  transform: translateY(0);
+}
+
+.custom-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5); /* focus ring */
+}

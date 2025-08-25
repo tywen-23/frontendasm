@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile & My Favourites</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/profilefavorite.css">
+    <link rel="stylesheet" href="css/h-f.css">
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="flex flex-col gap-6">
+                <div class="bg-white rounded-lg shadow-sm p-6 relative">
+                    <h2 class="text-xl font-bold mb-4">Profile</h2>
+                    <!-- Avatar -->
+                    <div class="relative inline-block">
+                        <div id="profile-avatar"
+                            class="w-16 h-16 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold text-2xl">
+                            G
+                        </div>
+                        <button id="toggle-avatar-btn"
+                            class="absolute bottom-0 right-0 bg-gray-700 text-white p-1 rounded-full text-xs z-10">✏️</button>
+
+                        <!-- Avatar Popover -->
+                        <div id="avatar-popover"
+                            class="hidden absolute left-20 top-0 bg-white border rounded shadow-md p-3 w-48 z-50">
+                            <p class="text-sm font-semibold mb-2">Change Avatar</p>
+                            <input type="file" id="edit-avatar" class="text-sm" onchange="saveAvatar()" />
+                            <button onclick="togglePopover('avatar-popover')" class="mt-2 text-xs text-gray-500">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Username -->
+                    <div class="mt-4 relative">
+                        <p class="text-xl font-semibold inline" id="profile-username">Guest</p>
+                        <button id="toggle-username-btn" class="ml-2 text-blue-500 text-xs">✏️</button>
+
+                        <!-- Username Popover -->
+                        <div id="username-popover"
+                            class="hidden absolute left-0 top-8 bg-white border rounded shadow-md p-3 w-48 z-50">
+                            <p class="text-sm font-semibold mb-2">Edit Username</p>
+                            <input id="edit-username" type="text" class="border rounded p-1 text-sm w-full" />
+                            <div class="mt-2 flex justify-end space-x-2">
+                                <button onclick="saveUsername()"
+                                    class="bg-blue-500 text-white px-2 py-1 text-xs rounded">Save</button>
+                                <button onclick="togglePopover('username-popover')"
+                                    class="text-gray-500 text-xs">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Login / Logout Button -->
+                    <button id="login-logout-btn" onclick="handleAuthAction()"
+                        class="mt-6 w-full bg-red-500 text-white font-semibold py-2 rounded-md hover:bg-red-600">
+                        Log Out
+                    </button>
+                </div>
+
+                <!-- Recommendation list -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h2 class="text-xl font-bold mb-4">Suggested for You</h2>
+                    <div id="recommendation-list" class="space-y-4">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Favourites List -->
+            <div class="lg:col-span-2 bg-white rounded-lg shadow-sm">
+                <div class="flex items-center justify-between p-6">
+                    <h2 class="text-xl font-bold">My Favourites</h2>
+                    <div class="relative">
+                        <select id="sort-by"
+                            class="appearance-none bg-gray-100 border border-gray-300 text-gray-700 py-2 px-4 pr-8 rounded-lg leading-tight focus:outline-none focus:bg-white focus:border-gray-500">
+                            <option value="All">All</option>
+                            <option value="Recipes">Recipes</option>
+                            <option value="Guides">Guides</option>
+                            <option value="Places">Places</option>
+                        </select>
+                        <div
+                            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div id="favorites-list" class="p-6"></div>
+            </div>
+        </div>
+    </main>
+
+
+    <script src="js/hearder-footer.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/recipes_data.js"></script>
+    <script src="js/favorites.js"></script>
+
+    <!--adding guide and place js to play recommendation-->
+    <script src="js/recommendation.js"></script>
+
+</body>
+
+</html>

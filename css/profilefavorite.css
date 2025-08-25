@@ -1,0 +1,8 @@
+body {
+   font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #d8edf5 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.4;
+}
